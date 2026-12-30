@@ -1,0 +1,26 @@
+{
+  "name": "cz999xdr-study-notes",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [9119, 8787],
+  "portsAttributes": {
+    "9119": {
+      "label": "Hermes gateway (optional)",
+      "onAutoForward": "silent"
+    },
+    "8787": {
+      "label": "Hermes web UI (optional)",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "python3 --version && git --version && echo 'study-notes devcontainer ready'",
+  "postStartCommand": "echo \"\" && echo '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' && echo ' 소방 암기장 공부용 Codespaces 가 준비됐어요!' && echo ' 자세한 사용법은 .devcontainer/README.md 를 열어 보세요.' && echo ' (이 환경은 어떤 외부 스크립트도 자동으로 실행하지 않아요.)' && echo '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' && echo \"\"",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "yzhang.markdown-all-in-one"
+      ]
+    }
+  },
+  "remoteUser": "vscode"
+}

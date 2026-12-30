@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>소방시설관리사 1차 암기장</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#111832;
+    --card:rgba(255,255,255,.055);
+    --card2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.11);
+    --txt:#eef2ff;
+    --sub:#a8b3cf;
+    --gold:#e8c97e;
+    --gold2:#f7e3ae;
+    --red:#ff6b6b;
+    --green:#3ddc97;
+    --blue:#6ea8ff;
+    --radius:18px;
+    --nav-h:70px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(232,201,126,.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(214,69,69,.14), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.55;
+    min-height:100vh;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+  header.top{
+    position:sticky;top:0;z-index:20;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+    background:linear-gradient(180deg, rgba(11,16,32,.96), rgba(11,16,32,.78) 75%, rgba(11,16,32,0));
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+  .brand .logo{font-size:24px;line-height:1}
+  .brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.02em}
+  .brand .sub{font-size:11.5px;color:var(--sub);margin-top:1px}
+  main{max-width:720px;margin:0 auto;padding:4px 16px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
+  section.panel{display:none;animation:fade .18s ease}
+  section.panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .lead{font-size:13px;color:var(--sub);margin:2px 0 14px}
+  h2.sec{font-size:16px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+  h2.sec:first-child{margin-top:6px}
+  h2.sec .bar{display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--gold)}
+  h3.mini{font-size:13.5px;color:var(--gold2);margin:16px 0 8px;letter-spacing:.01em}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 15px;margin-bottom:10px;
+  }
+  .card.tight{padding:12px 14px}
+  .card h4{margin:0 0 8px;font-size:14.5px}
+  .card p{margin:0;font-size:13.5px;color:var(--txt)}
+  .muted{color:var(--sub);font-size:12.5px}
+
+  .grid3{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:560px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .tile{border-radius:var(--radius);padding:13px 14px;border:1px solid var(--line);background:var(--card)}
+  .tile .tag{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.9}
+  .tile ul{margin:6px 0 0;padding-left:16px;font-size:13.5px}
+  .tile li{margin:2px 0}
+  .tile.keep{border-color:rgba(61,220,151,.35);background:linear-gradient(180deg, rgba(61,220,151,.12), rgba(61,220,151,.03))}
+  .tile.keep .tag{color:var(--green)}
+  .tile.drop{border-color:rgba(255,107,107,.35);background:linear-gradient(180deg, rgba(255,107,107,.12), rgba(255,107,107,.03))}
+  .tile.drop .tag{color:var(--red)}
+  .tile.add{border-color:rgba(110,168,255,.35);background:linear-gradient(180deg, rgba(110,168,255,.12), rgba(110,168,255,.03))}
+  .tile.add .tag{color:var(--blue)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(110,168,255,.14);border:1px solid rgba(110,168,255,.3);color:#cfe0ff}
+  .chip.gold{background:rgba(232,201,126,.14);border-color:rgba(232,201,126,.35);color:var(--gold2)}
+
+  .callout{border-left:3px solid var(--gold);background:rgba(232,201,126,.09);border-radius:12px;padding:11px 13px;font-size:13px;margin:10px 0}
+  .callout.warn{border-left-color:var(--red);background:rgba(255,107,107,.09)}
+  .callout.ok{border-left-color:var(--green);background:rgba(61,220,151,.09)}
+  .callout b{color:var(--gold2)}
+
+  table.cmp{width:100%;border-collapse:collapse;font-size:12.8px}
+  table.cmp th,table.cmp td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  table.cmp th{font-size:11.5px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+  table.cmp tr:last-child td{border-bottom:none}
+  table.cmp td:first-child{color:var(--sub);width:26%;font-weight:700}
+  table.cmp .col-main{color:#ffe9b8}
+  table.cmp .col-boost{color:#bcd4ff}
+  .scrollwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);padding:2px 4px}
+
+  .mpa-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:480px){.mpa-grid{grid-template-columns:1fr 1fr}}
+  .mpa{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
+  .mpa .num{font-size:19px;font-weight:900;color:var(--gold);white-space:nowrap;letter-spacing:-.02em;min-width:84px}
+  .mpa .txt{font-size:12.8px;color:var(--txt)}
+  .mpa .kind{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .kind.law{background:rgba(61,220,151,.16);color:var(--green);border:1px solid rgba(61,220,151,.3)}
+  .kind.habit{background:rgba(232,201,126,.16);color:var(--gold2);border:1px solid rgba(232,201,126,.3)}
+
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:8px}
+  details.acc summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary::after{content:"＋";color:var(--gold);font-weight:700}
+  details.acc[open] summary::after{content:"－"}
+  details.acc .body{font-size:13px;color:var(--txt);padding:0 0 12px;border-top:1px solid var(--line);padding-top:10px}
+
+  .floor-card{border-radius:var(--radius);border:1px solid var(--line);padding:13px 14px;margin-bottom:10px;background:var(--card)}
+  .floor-card h4{margin:0 0 2px;font-size:14px}
+  .floor-card .ladder{font-size:20px;font-weight:900;letter-spacing:-.01em;color:var(--gold);margin:4px 0 10px}
+  .floor{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:12.8px}
+  .floor .lv{font-weight:800;color:var(--sub)}
+  .lawgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .law{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+  .law .nm{font-size:12.5px;color:var(--sub);font-weight:700}
+  .law .val{font-size:17px;font-weight:900;color:var(--gold2);margin:1px 0 2px}
+  .law .ds{font-size:11.5px;color:var(--sub)}
+
+  ul.clean{margin:6px 0 0;padding-left:18px;font-size:13.2px}
+  ul.clean li{margin:3px 0}
+  b.hl{color:var(--gold2)}
+
+  /* ===== OX Quiz ===== */
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 8px}
+  .quiz-head .prog{font-size:13px;font-weight:800;color:var(--gold2)}
+  .quiz-head .score{font-size:12.5px;color:var(--sub);background:var(--card);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .bar-wrap{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:14px}
+  .bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ff9a6b);transition:width .25s ease}
+  .q-card{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px;min-height:128px}
+  .q-cat{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--gold2);background:rgba(232,201,126,.14);border:1px solid rgba(232,201,126,.3);padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .q-text{font-size:16.5px;font-weight:700;line-height:1.6;margin:0}
+  .ans-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ans-btn{
+    appearance:none;border:1.5px solid var(--line);border-radius:20px;
+    padding:20px 10px;font-size:28px;font-weight:900;font-family:inherit;letter-spacing:.02em;
+    background:var(--card);color:var(--txt);cursor:pointer;transition:transform .06s ease, background .15s, border-color .15s, opacity .15s;
+  }
+  .ans-btn small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:2px;letter-spacing:0}
+  .ans-btn:active{transform:scale(.97)}
+  .ans-btn:disabled{cursor:default}
+  .ans-btn.o:not(:disabled):hover{border-color:rgba(61,220,151,.6);background:rgba(61,220,151,.10)}
+  .ans-btn.x:not(:disabled):hover{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.10)}
+  .ans-btn.correct{background:rgba(61,220,151,.22)!important;border-color:var(--green)!important;color:#d7ffee!important}
+  .ans-btn.wrong{background:rgba(255,107,107,.22)!important;border-color:var(--red)!important;color:#ffe0e0!important}
+  .ans-btn.dim{opacity:.45}
+  .feedback{margin-top:14px;border-radius:16px;padding:13px 14px;font-size:13.5px;border:1px solid var(--line);background:var(--card);display:none}
+  .feedback.show{display:block;animation:fade .18s ease}
+  .feedback .res{font-weight:900;font-size:14.5px;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+  .feedback.good{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.10)}
+  .feedback.good .res{color:var(--green)}
+  .feedback.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.10)}
+  .feedback.bad .res{color:var(--red)}
+  .feedback .ans-line{font-size:13px;color:var(--gold2);font-weight:800;margin-bottom:4px}
+  .feedback .ex{color:var(--txt);font-size:13.2px}
+  .next-btn{
+    display:none;width:100%;margin-top:14px;border:none;border-radius:16px;padding:15px 16px;
+    font-size:15.5px;font-weight:800;font-family:inherit;color:#1a1305;cursor:pointer;
+    background:linear-gradient(180deg,#f6de9f,#e0bb66);
+  }
+  .next-btn.show{display:block}
+  .next-btn:active{transform:scale(.985)}
+  .result-card{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;display:none}
+  .result-card.show{display:block;animation:fade .2s ease}
+  .result-card .big{font-size:40px;font-weight:900;color:var(--gold);line-height:1.1;margin:6px 0}
+  .result-card .pct{font-size:14px;color:var(--sub);margin-bottom:10px}
+  .result-card .msg{font-size:14.5px;margin-bottom:16px}
+  .restart-btn{
+    border:1.5px solid rgba(232,201,126,.5);background:rgba(232,201,126,.12);color:var(--gold2);
+    border-radius:16px;padding:13px 18px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;width:100%;
+  }
+
+  /* bottom tab bar */
+  nav.tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(13,18,36,.92);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  nav.tabbar button{
+    appearance:none;border:none;background:transparent;color:var(--sub);
+    font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;
+    padding:7px 2px 5px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+    transition:color .15s, background .15s;
+  }
+  nav.tabbar button .ico{font-size:20px;line-height:1}
+  nav.tabbar button[aria-selected="true"]{color:var(--gold2);background:rgba(232,201,126,.12)}
+  footer.foot{text-align:center;font-size:11.5px;color:var(--sub);padding:18px 0 6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">🔥</div>
+    <div>
+      <h1>소방시설관리사 1차 암기장</h1>
+      <div class="sub">2027년 제27회 · 4과목 개편 대비</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= TAB 1 ================= -->
+  <section class="panel active" id="panel-law" role="tabpanel" aria-labelledby="tab-law">
+    <p class="lead">2027년 1월 1일 시행 — 시행령 제39조 · 시행규칙 [별표 6] 기준. 최종 확인은 국가법령정보센터 원문에서.</p>
+
+    <h2 class="sec"><span class="bar"></span>2027년 1차 소방 관계 법령 개편</h2>
+    <div class="grid3">
+      <div class="tile keep">
+        <div class="tag">유지 · 4개 법</div>
+        <ul>
+          <li>소방시설법</li>
+          <li>화재예방법</li>
+          <li>소방기본법</li>
+          <li>다중이용업소법</li>
+        </ul>
+      </div>
+      <div class="tile drop">
+        <div class="tag">제외 · 2개 법</div>
+        <ul>
+          <li>소방시설공사업법</li>
+          <li>위험물안전관리법</li>
+        </ul>
+      </div>
+      <div class="tile add">
+        <div class="tag">신규 · 2개 법</div>
+        <ul>
+          <li>건축법 (소방 분야)</li>
+          <li>초고층재난관리법</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">위험물안전관리법은 법령 과목에서 빠지지만, <b>위험물 기초 내용</b>은 1과목 <b>소방안전관리론</b>에 포함됩니다.</div>
+
+    <h3 class="mini">신규 1 · 건축법 (소방 분야 한정)</h3>
+    <div class="card">
+      <p class="muted" style="margin-bottom:8px">건축법 시행령·시행규칙 + 피난·방화구조 규칙, 설비기준 규칙, 구조기준 규칙</p>
+      <p>아래 항목 등 <b class="hl">피난·방화시설 및 자체점검 관련 사항</b>으로 한정</p>
+      <div class="chips">
+        <span class="chip">내화구조</span>
+        <span class="chip">마감재료</span>
+        <span class="chip">직통·피난·특별피난계단</span>
+        <span class="chip">피난안전구역</span>
+        <span class="chip">방화구획</span>
+        <span class="chip">비상용·피난용승강기</span>
+        <span class="chip">배연창</span>
+      </div>
+    </div>
+
+    <h3 class="mini">신규 2 · 초고층재난관리법</h3>
+    <div class="card">
+      <p><b>초고층 및 지하연계 복합건축물 재난관리에 관한 특별법</b> — 법률·시행령·시행규칙</p>
+    </div>
+
+    <div class="callout warn">시행규칙 [별표 6] 비고에 <b>‘소방 관계 법령의 개정 이력을 포함한다’</b>고 명시 → 최신 개정 사항까지 확인!</div>
+
+    <h2 class="sec"><span class="bar"></span>2027년 1차 4과목 체제</h2>
+    <div class="scrollwrap">
+      <table class="cmp">
+        <tr><th>과목</th><th>내용</th></tr>
+        <tr><td>1과목</td><td>소방안전관리론 (연소·화재·위험물·안전관리)</td></tr>
+        <tr><td>2과목</td><td>소방기계 점검실무 (유체·열역학 + 기계 화재안전기준)</td></tr>
+        <tr><td>3과목</td><td>소방전기 점검실무 (전기·제어·전자회로 + 전기 화재안전기준)</td></tr>
+        <tr><td>4과목</td><td>소방 관계 법령 (유지 4법 + 건축법(소방)·초고층법)</td></tr>
+      </table>
+    </div>
+
+    <h3 class="mini">공부 우선순위 팁</h3>
+    <ul class="clean">
+      <li><b class="hl">1관 벌칙(소방시설법·화재예방법·소방기본법)</b>은 2027년에도 그대로 출제 → 그대로 공부</li>
+      <li><b>소방시설공사업법 벌칙</b>은 법령 과목 범위에서 빠짐 → 우선순위 뒤로</li>
+      <li>법령 공부 시간은 <b>건축법(피난·방화구획)과 초고층법</b>으로 전환</li>
+      <li>위험물은 법령 과목이 아니라 <b>1과목 소방안전관리론</b>에서 기초 위주로</li>
+    </ul>
+    <p class="muted" style="margin-top:12px">자세한 표: <code>fire-exam-notes/01-2027-개편-법령.md</code></p>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="panel" id="panel-pump" role="tabpanel" aria-labelledby="tab-pump">
+    <p class="lead">NFTC 102(옥내소화전)·103(스프링클러) — 2026년 7월 1일 시행본 기준</p>
+
+    <h2 class="sec"><span class="bar"></span>주펌프 vs 충압펌프 비교표</h2>
+    <div class="scrollwrap">
+      <table class="cmp">
+        <tr><th>구분</th><th>주펌프</th><th>충압펌프</th></tr>
+        <tr>
+          <td>역할</td>
+          <td class="col-main">화재 시 소화용수를 가압해 급수하는 주된 펌프</td>
+          <td class="col-boost">배관 압력손실로 인한 주펌프의 빈번한 기동을 방지하는 충압용 펌프</td>
+        </tr>
+        <tr>
+          <td>토출압력</td>
+          <td class="col-main">정격토출압력 기준 설계. 체절운전 시 <b>140% 초과 금지</b>, 정격토출량 <b>150% 운전 시 65% 이상</b></td>
+          <td class="col-boost">최고위 호스접결구(SP는 최고위 살수장치, 일제개방밸브는 그 밸브) 자연압보다 <b>적어도 0.2 MPa 더 크게</b> 또는 정격토출압력과 같게</td>
+        </tr>
+        <tr>
+          <td>정격토출량</td>
+          <td class="col-main">옥내: 가장 많이 설치된 층의 개수(2개 이상이면 2개) × <b>130 L/min 이상</b> · SP: 기준개수 × <b>80 L/min</b></td>
+          <td class="col-boost">정상 누설량보다 적지 않게, 자동 작동할 수 있도록 충분한 토출량</td>
+        </tr>
+        <tr>
+          <td>방수압력</td>
+          <td class="col-main">옥내 <b>0.17 MPa 이상</b> (0.7 초과 시 감압장치) · SP <b>0.1~1.2 MPa</b></td>
+          <td class="col-boost">—</td>
+        </tr>
+        <tr>
+          <td>기동</td>
+          <td class="col-main">기동용수압개폐장치(압력챔버·압력스위치) 자동 기동. 기동점은 충압펌프보다 <b>낮게</b></td>
+          <td class="col-boost">기동용수압개폐장치 자동 기동. 기동점은 주펌프보다 <b>높게</b> 설정해 먼저 돈다</td>
+        </tr>
+        <tr>
+          <td>정지</td>
+          <td class="col-main"><b>자동 정지 금지</b> — 사람이 확인 후 수동 정지</td>
+          <td class="col-boost"><b>자동 정지 가능</b> — 자동 정지 금지 조항의 예외</td>
+        </tr>
+        <tr>
+          <td>성능시험·순환배관</td>
+          <td class="col-main">설치 필요</td>
+          <td class="col-boost">예외 (설치 안 해도 됨)</td>
+        </tr>
+        <tr>
+          <td>고착 방지 조치</td>
+          <td class="col-main">필요</td>
+          <td class="col-boost">제외</td>
+        </tr>
+        <tr>
+          <td>성능곡선 140%·65%</td>
+          <td class="col-main">적용</td>
+          <td class="col-boost">예외</td>
+        </tr>
+        <tr>
+          <td>압력챔버 용적</td>
+          <td class="col-main"><b>100 L 이상</b> (102 2.2.1.11 / 103 2.2.1.8)</td>
+          <td class="col-boost">좌동</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout ok"><b>한 줄 암기</b> “충압은 높은 데서 먼저 돌고 혼자 멈추고(자동), 주펌프는 낮은 데서 늦게 돌고 사람이 끈다(수동)!”</div>
+
+    <h2 class="sec"><span class="bar"></span>헷갈리는 MPa 숫자 5총사</h2>
+    <div class="mpa-grid">
+      <div class="mpa">
+        <div class="num">0.2 MPa<span class="kind law">법령</span><span class="kind habit">관행</span></div>
+        <div class="txt">충압펌프 <b>토출압력</b> 가산(자연압 + 0.2) · 옥내소화전 주펌프 <b>기동점</b> 가산(실무 관행)</div>
+      </div>
+      <div class="mpa">
+        <div class="num">0.15 MPa<span class="kind habit">관행</span></div>
+        <div class="txt">스프링클러 주펌프 <b>기동점 가산</b> (법령 조문 숫자는 아님 · 계산 단골)</div>
+      </div>
+      <div class="mpa">
+        <div class="num">0.05 MPa<span class="kind habit">관행</span></div>
+        <div class="txt">충압펌프 기동점 − 주펌프 기동점 <b>최소 간격</b> (예비 &lt; 주 &lt; 충압)</div>
+      </div>
+      <div class="mpa">
+        <div class="num">0.17 / 0.7<span class="kind law">법령</span></div>
+        <div class="txt">옥내소화전 노즐 방수압력 <b>하한 / 감압장치 기준</b> (0.7 초과 시 감압)</div>
+      </div>
+      <div class="mpa">
+        <div class="num">0.1 / 1.2<span class="kind law">법령</span></div>
+        <div class="txt">스프링클러 헤드 방수압력 <b>하한 / 상한</b></div>
+      </div>
+    </div>
+
+    <div class="callout">한 줄 암기 — “옥내 <b>0.17~0.7</b>(노즐) · SP <b>0.1~1.2</b>(헤드) · 충압 토출 <b>+0.2</b>(법) · 기동 가산 옥내 <b>0.2</b>/SP <b>0.15</b> · 간격 <b>0.05</b>(관행)!”</div>
+
+    <h2 class="sec"><span class="bar"></span>단골 함정 &amp; 계산 예시</h2>
+    <details class="acc">
+      <summary>단골 함정 6가지 펼쳐 보기</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li><b>“주펌프는 압력이 차면 자동으로 정지한다”</b> → 틀림. 자동 정지가 되는 건 충압펌프뿐.</li>
+          <li><b>“충압펌프 토출압력은 자연압보다 0.15 MPa 크게”</b> → 틀림. <b>0.2 MPa</b>. 0.15는 SP 주펌프 기동점 가산값.</li>
+          <li><b>“충압펌프 기동점이 주펌프보다 낮다”</b> → 틀림. 충압펌프가 더 높다(먼저 기동).</li>
+          <li><b>“충압펌프도 체절 140% 이하”</b> → 틀림. 140%·65% 성능기준은 충압펌프 예외.</li>
+          <li><b>“충압펌프 토출압력을 주펌프보다 0.05 MPa 높게”</b> → 틀림. 0.05는 기동점(압력스위치) 간격.</li>
+          <li><b>“옥내 방수압력 상한 1.2 MPa”</b> → 틀림. 옥내는 0.7 초과 시 감압장치, 1.2는 SP 헤드 상한.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Range · Diff 계산 예시 (옥내, 낙차압 0.4 MPa)</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li>주펌프 기동점 = 0.4 + 0.2 = <b>0.6 MPa</b></li>
+          <li>충압펌프 기동점 = 0.6 + 0.05 이상 → 예: <b>0.7 MPa</b></li>
+          <li>충압펌프 정지점(Range) → 예: <b>0.8 MPa</b></li>
+          <li>충압펌프 Diff = 0.8 − 0.7 = <b>0.1 MPa</b></li>
+        </ul>
+        <p class="muted" style="margin-top:8px">주의: 주펌프도 압력스위치 눈금은 맞추지만, 제어반 자기유지회로 때문에 압력이 올라가도 자동으로 꺼지면 안 됨.</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>동결 우려 장소 예외 &amp; 별도 펌프 면제 5종</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li>대상: 학교·공장·창고시설(옥상수조 설치 대상 제외), 동결 우려 장소 → 보호판 부착해 옥내소화전함 안에 기동스위치 설치 가능 (102 2.2.1.9)</li>
+          <li>원칙: 주펌프와 동등 이상 성능의 <b>별도 펌프</b> 추가 설치(내연기관 연동 또는 비상전원)</li>
+          <li>면제 5종: ① 지하층만 있는 건축물 ② 고가수조 ③ 최상층 방수구보다 높은 수원 ④ 높이 10 m 이하 ⑤ 가압수조 (102 2.2.1.10)</li>
+        </ul>
+      </div>
+    </details>
+    <p class="muted" style="margin-top:12px">자세한 표: <code>fire-exam-notes/02-주펌프-충압펌프-MPa-핵심정리.md</code></p>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section class="panel" id="panel-penalty" role="tabpanel" aria-labelledby="tab-penalty">
+    <p class="lead">‘두 공간 × 4층’ 큰 틀로 잡기 · 최신 조문으로 최종 확인</p>
+
+    <h2 class="sec"><span class="bar"></span>1관 · 일반 소방시설물</h2>
+    <div class="floor-card">
+      <h4>‘5-3-1-300’ 계단</h4>
+      <div class="ladder">5년/5천 → 3년/3천·1년/1천 → 300만·100만 → 500·300·200·100만</div>
+      <div class="floor"><div class="lv">4층</div><div><b>5년/5천</b> — 인명·직접위험 (소방기본법·소방시설법)</div></div>
+      <div class="floor"><div class="lv">3층</div><div><b>3년/3천 · 1년/1천</b> — 무허가·명령위반</div></div>
+      <div class="floor"><div class="lv">2층</div><div><b>벌금 300만 · 100만</b> — 선임·방해·기준</div></div>
+      <div class="floor"><div class="lv">1층</div><div><b>과태료 500·300·200·100만</b> — 신고·서류·교육</div></div>
+    </div>
+
+    <h3 class="mini">1관 4개 법 최고 수위</h3>
+    <div class="lawgrid">
+      <div class="law"><div class="nm">소방기본법</div><div class="val">5년/5천</div><div class="ds">현장 출동·화재진압·용수·강제처분</div></div>
+      <div class="law"><div class="nm">화재예방법</div><div class="val">3년/3천</div><div class="ds">안전관리자·화재안전조사·예방진단</div></div>
+      <div class="law"><div class="nm">소방시설법</div><div class="val">5년/5천</div><div class="ds">소방시설·피난시설·자체점검·관리사</div></div>
+      <div class="law"><div class="nm">소방시설공사업법</div><div class="val">3년/3천</div><div class="ds">설계·시공·감리·도급 (과태료 200만 통일)</div></div>
+    </div>
+
+    <h3 class="mini">법별 핵심 벌칙 요약</h3>
+    <details class="acc">
+      <summary>소방시설법</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li><b>5년/5천</b>: 소방시설(펌프·밸브·배관) 폐쇄·차단 — <b>점검·정비 목적은 예외</b>(제12조 제3항), 상해 7년/7천·사망 10년/1억(제56조 제2항)</li>
+          <li><b>3년/3천</b>: 피난시설·방화시설 등 조치명령 불이행, 관리업 무등록 영업, 미승인·미검사 소방용품 제조·판매·사용</li>
+          <li><b>1년/1천</b>: 자체점검 미실시(제58조), 관리사증·관리업 등록증 대여, 관리사 이중취업, 자격·영업정지 중 업무, 소방용품 합격표시 위조</li>
+          <li><b>벌금 300만</b>: 중대위반사항 미조치·미통보(제59조), 방염 합격표시 위조·거짓 시료 제출</li>
+          <li><b>과태료 300만</b>: 피난·방화시설 폐쇄·훼손, 점검결과 미보고·거짓보고, 방염기준 미달 물품 설치(제61조 제1항 제4호), 관리업자·용품 출입·검사 거부</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>화재예방법</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li><b>3년/3천</b>: 화재안전조사·안전관리 조치명령 불이행, 화재예방안전진단 보수·보강명령 불이행, 부정 진단기관 지정</li>
+          <li><b>1년/1천</b>: 조사 공무원 업무방해·비밀누설, 소방안전관리자 자격증 대여·알선, 화재예방안전진단 미실시</li>
+          <li><b>벌금 300만</b>: 안전관리자·보조자 미선임, 화재안전조사 거부·기피, 안전관리자의 조치요구 미이행, 불이익 처우, 진단기관 등 비밀누설</li>
+          <li><b>과태료</b>: [300] 겸직 금지 위반·업무 미수행·지도감독 위반·소방훈련·교육 미실시 / [200] 선임신고(14일) 지연·성명 미게시, 훈련결과 미제출 / [100] 실무교육 미이수</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>소방기본법</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li><b>5년/5천</b>: 위력·폭행·고의 출동방해, 화재진압·인명구조 방해, 종사명령 구출·소화 방해, 소방용수시설 효용방해</li>
+          <li><b>3년/3천</b>: 불이 났거나 번질 우려가 있는 곳의 강제처분 방해·불응</li>
+          <li><b>벌금 300만/100만</b>: [300] 긴급 시 그 밖의 곳 강제처분·차량이동 불응 / [100] 생활안전활동 방해, 피난명령 위반, 긴급조치 방해</li>
+          <li><b>과태료</b>: [500] 거짓화재신고·위급상황 미통보 / [200] 출동 지장(진로 양보 안 함 등)·소방활동구역 무단출입 / [100] 전용구역 주차 / [20] 연막소독 미신고 출동</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>소방시설공사업법 (2027년 법령 과목 제외)</summary>
+      <div class="body">
+        <ul class="clean" style="padding-left:16px">
+          <li><b>3년/3천</b>: 소방시설업 무등록 영업, 부정한 청탁·재물 수수 — <b>5년/5천 없음</b></li>
+          <li><b>1년/1천</b>: 영업정지 중 영업, 무자격 설계·시공, 거짓 감리·감리자 미지정, 무등록자 도급, 불법 하도급</li>
+          <li><b>벌금 300만/100만</b>: [300] 등록증 대여, 감리원 미배치, 분리도급 위반, 소방기술자 자격·경력수첩 대여 및 이중취업 / [100] 출입·검사·조사 거부</li>
+          <li><b>과태료 200만 통일</b>: 착공·지위승계 신고 위반, 소방기술자 현장 미배치, 완공검사 미실시, 3일 내 하자 미보수, 방염기준 미만 방염처리</li>
+        </ul>
+      </div>
+    </details>
+
+    <h2 class="sec"><span class="bar"></span>2관 · 위험물 공장</h2>
+    <div class="floor-card">
+      <h4>‘1억-1,500-1,000-500’</h4>
+      <div class="ladder">무기·5년↑/5년·1억 → 3년/3천·1년/1천 → 1,500만·1,000만 → 500만</div>
+      <div class="floor"><div class="lv">4층</div><div>위험물 유출·확산(1~10년 / 상해 무기·3년↑ / 사망 무기·5년↑), 업무상과실 유출(7년·7천 / 사상 10년·1억), 무허가 제조소 설치(5년/1억)</div></div>
+      <div class="floor"><div class="lv">3층</div><div>[3년/3천] 제조소 외 지정수량 초과 저장·취급 / [1년/1천] 탱크시험자 무등록, 정기점검·검사 미실시, 자체소방대 미설치</div></div>
+      <div class="floor"><div class="lv">2층</div><div><b>벌금 1,500만</b>: 저장·취급 중요기준 위반, 무단변경, 완공검사 전 사용, 안전관리자 미선임 등 · <b>1,000만</b>: 안전관리자·대리자 미참여 취급, 운반 중요기준 위반 등</div></div>
+      <div class="floor"><div class="lv">1층</div><div><b>과태료 500만</b>: 임시저장 미승인, 세부기준 위반, 각종 신고 지연·허위, 점검결과 미보존, 제조소 금연구역 흡연</div></div>
+    </div>
+
+    <h2 class="sec"><span class="bar"></span>쌍둥이 함정 7쌍</h2>
+    <ul class="clean">
+      <li><b>폐쇄·차단</b> — 소방시설 잠금 5년/5천(점검·정비 예외) vs 피난·방화시설 막음 300만 과태료(조치명령 불이행 시 3년/3천)</li>
+      <li><b>소방차 방해</b> — 고의 출동방해 5년/5천 vs 진로 양보 불이행 200만 과태료 vs 전용구역 주차 100만 과태료</li>
+      <li><b>안전관리자</b> — 미선임 300만 벌금(위험물 1,500만) vs 선임신고 14일 지연 200만 과태료 vs 겸직·업무 미수행 300만 과태료</li>
+      <li><b>자체점검</b> — 미실시 1년/1천 vs 결과보고 지연·거짓 300만 과태료 vs 중대위반 4종 미조치·미통보 300만 벌금</li>
+      <li><b>조사·검사 거부</b> — 화재안전조사 거부 300만 벌금 vs 관리업자·용품 검사 거부 300만 과태료 vs 위험물 제조소 거부 1년/1천</li>
+      <li><b>이중취업 vs 겸직</b> — 관리사 이중취업·대여 1년/1천 vs 소방안전관리자 겸직 300만 과태료</li>
+      <li><b>방염</b> — 기준 미달 물품 설치 300만 과태료 vs 합격표시 위조·거짓 시료 300만 벌금 vs 조치명령 불이행 3년/3천</li>
+    </ul>
+
+    <div class="callout ok"><b>구분 요령</b> 고의 속임(위조·거짓 시료)·화재안전조사 거부·중대위반 미조치는 <b>벌금</b>, 서류·보고·단순 기준 미달은 <b>과태료</b></div>
+    <p class="muted" style="margin-top:12px">자세한 표: <code>fire-exam-notes/04-소방관계법규-벌칙-암기지도.md</code></p>
+  </section>
+
+  <!-- ================= TAB 4 ================= -->
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <p class="lead">O / X 버튼을 누르면 바로 채점되고 해설이 열립니다. 18문제.</p>
+
+    <div id="quiz-wrap">
+      <div class="quiz-head">
+        <span class="prog" id="q-prog">문제 1 / 18</span>
+        <span class="score" id="q-score">맞춤 0 · 틀림 0</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="q-bar"></div></div>
+
+      <div class="q-card">
+        <div class="q-cat" id="q-cat">주펌프·충압펌프</div>
+        <p class="q-text" id="q-text"></p>
+      </div>
+
+      <div class="ans-row">
+        <button type="button" class="ans-btn o" id="btn-o" aria-label="정답 O">
+          O<small>맞다</small>
+        </button>
+        <button type="button" class="ans-btn x" id="btn-x" aria-label="정답 X">
+          X<small>틀리다</small>
+        </button>
+      </div>
+
+      <div class="feedback" id="q-feedback" role="status" aria-live="polite">
+        <div class="res" id="q-res"></div>
+        <div class="ans-line" id="q-ans"></div>
+        <div class="ex" id="q-ex"></div>
+      </div>
+
+      <button type="button" class="next-btn" id="q-next">다음 문제 →</button>
+    </div>
+
+    <div class="result-card" id="quiz-result">
+      <div style="font-size:13px;color:var(--sub);font-weight:700">18문제 완료!</div>
+      <div class="big" id="res-score">0 / 18</div>
+      <div class="pct" id="res-pct">정답률 0%</div>
+      <div class="msg" id="res-msg"></div>
+      <button type="button" class="restart-btn" id="q-restart">다시 풀기 (순서 섞기)</button>
+    </div>
+  </section>
+
+  <footer class="foot">기준: NFTC 102·103 (2026. 7. 1. 시행) · 최종 확인은 국가법령정보센터·큐넷 원문</footer>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="암기장 구역">
+  <button type="button" role="tab" id="tab-law" aria-controls="panel-law" aria-selected="true" data-panel="panel-law">
+    <span class="ico">📜</span>개편 법령
+  </button>
+  <button type="button" role="tab" id="tab-pump" aria-controls="panel-pump" aria-selected="false" data-panel="panel-pump">
+    <span class="ico">🔥</span>펌프·MPa
+  </button>
+  <button type="button" role="tab" id="tab-penalty" aria-controls="panel-penalty" aria-selected="false" data-panel="panel-penalty">
+    <span class="ico">⚖️</span>벌칙 암기
+  </button>
+  <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" data-panel="panel-quiz">
+    <span class="ico">✅</span>OX 퀴즈
+  </button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabbar [role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('section.panel'));
+  function activateTab(tab){
+    var target = tab.getAttribute('data-panel');
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      p.classList.toggle('active', p.id === target);
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  tabs.forEach(function(t, i){
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener('click', function(){ activateTab(t); });
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[j].focus();
+        activateTab(tabs[j]);
+      }
+    });
+  });
+
+  /* ---------- OX Quiz ---------- */
+  var QUIZ = [
+    { cat:"주펌프·충압펌프", q:"충압펌프는 기동 후 압력이 회복되면 자동으로 정지할 수 있다.", a:"O",
+      ex:"자동 정지 금지 조항에서 충압펌프는 예외입니다. 주펌프는 자동 정지 금지·수동 정지 (NFTC 102 2.2.1.16 / 103 2.2.1.17)." },
+    { cat:"주펌프·충압펌프", q:"주펌프의 체절압력은 정격토출압력의 140%를 초과할 수 있다.", a:"X",
+      ex:"체절운전 시 정격토출압력의 140% 초과 금지. 정격토출량 150% 운전 시에는 정격토출압력의 65% 이상이어야 합니다 (NFTC 102 2.2.1.7 / 103 2.2.1.5)." },
+    { cat:"주펌프·충압펌프", q:"충압펌프 토출압력은 최고위 호스접결구의 자연압보다 적어도 0.2 MPa 더 크게 하거나, 가압송수장치의 정격토출압력과 같게 한다.", a:"O",
+      ex:"충압펌프 토출압력 기준 원문 그대로입니다 (NFTC 102 2.2.1.13.1 / 103 2.2.1.14.1)." },
+    { cat:"MPa 5총사", q:"충압펌프 토출압력은 최고위 호스접결구의 자연압보다 적어도 0.15 MPa 더 크게 해야 한다.", a:"X",
+      ex:"법령 원문은 0.2 MPa 이상입니다. 0.15 MPa는 스프링클러 주펌프 기동점 가산값(실무 관행)이라 섞기 쉽습니다." },
+    { cat:"MPa 5총사", q:"스프링클러설비 주펌프의 기동점은 최고위 살수장치~압력챔버 낙차압에 0.15 MPa를 더한 값 이상으로 설정하는 것이 일반적이다.", a:"O",
+      ex:"스프링클러 주펌프 기동점 가산값 0.15 MPa는 실무·계산 문제의 단골 기준입니다. 옥내소화전은 0.2 MPa." },
+    { cat:"MPa 5총사", q:"충압펌프의 기동점은 주펌프의 기동점보다 0.05 MPa 이상 높게 설정한다.", a:"O",
+      ex:"충압펌프가 먼저 기동하도록 기동점 간 최소 간격 0.05 MPa를 둡니다(실무 관행). 예비펌프가 있으면 예비 < 주 < 충압 순으로 0.05 MPa씩." },
+    { cat:"MPa 5총사", q:"옥내소화전 노즐의 방수압력이 0.7 MPa를 초과하면 호스접결구 인입 측에 감압장치를 설치해야 한다.", a:"O",
+      ex:"옥내소화전 노즐 방수압력 하한은 0.17 MPa 이상, 0.7 MPa 초과 시 감압장치 설치 (NFTC 102 2.2.1.3)." },
+    { cat:"MPa 5총사", q:"스프링클러 헤드의 선단 방수압력은 0.1 MPa 이상 1.2 MPa 이하여야 한다.", a:"O",
+      ex:"스프링클러 헤드 선단 방수압력 0.1 MPa 이상 ~ 1.2 MPa 이하 (NFTC 103 2.2.1.10)." },
+    { cat:"소방관계법규 벌칙", q:"소방시설(소화펌프·밸브 등)을 점검·정비를 위하여 폐쇄·차단한 경우에도 정당한 사유를 불문하고 5년 이하의 징역 또는 5천만 원 이하의 벌금에 처한다.", a:"X",
+      ex:"점검·정비 목적의 폐쇄·차단은 처벌 대상이 아닙니다(소방시설법 제12조 제3항 예외). 고의로 폐쇄·차단한 경우가 5년/5천." },
+    { cat:"소방관계법규 벌칙", q:"사이렌을 사용하여 출동하는 소방자동차에 진로를 양보하지 아니하는 행위는 200만 원 이하의 과태료 부과 대상이다.", a:"O",
+      ex:"진로 양보 불이행은 200만 원 이하 과태료. 고의 출동방해는 5년/5천, 전용구역 주차는 100만 과태료." },
+    { cat:"소방관계법규 벌칙", q:"소방안전관리대상물의 관계인이 소방안전관리자를 기간 내 선임했으나 14일 이내에 신고하지 않은 경우 300만 원 이하의 벌금에 처한다.", a:"X",
+      ex:"선임신고 14일 지연·성명 미게시는 200만 원 이하 과태료(화재예방법). 미선임은 300만 원 이하 벌금." },
+    { cat:"소방관계법규 벌칙", q:"관계인이 소방시설 자체점검을 실시한 후 그 결과를 거짓으로 보고한 경우 300만 원 이하의 벌금에 처한다.", a:"X",
+      ex:"자체점검 결과 거짓 보고는 300만 원 이하 과태료. 중대위반사항 미조치·미통보가 300만 원 이하 벌금." },
+    { cat:"소방관계법규 벌칙", q:"화재예방법상 화재안전조사를 정당한 사유 없이 거부·방해한 자는 300만 원 이하의 벌금에, 방염성능기준에 못 미치는 물품을 설치한 자는 300만 원 이하의 과태료에 처한다.", a:"O",
+      ex:"화재안전조사 거부 = 300만 원 이하 벌금, 방염성능기준 미달 물품 설치 = 300만 원 이하 과태료." },
+    { cat:"벌칙 쌍둥이 함정", q:"소방시설관리사의 관리사증을 빌려준 자는 1년 이하의 징역 또는 1천만 원 이하의 벌금에 처한다.", a:"O",
+      ex:"관리사증·관리업 등록증 대여, 관리사 이중취업은 1년/1천(소방시설법). 소방기술자 자격·경력수첩 대여·이중취업은 공사업법상 300만 원 이하 벌금으로 다릅니다." },
+    { cat:"벌칙 쌍둥이 함정", q:"소방안전관리자가 겸직 금지 의무를 위반하면 300만 원 이하의 벌금에 처한다.", a:"X",
+      ex:"겸직 금지는 300만 원 이하 과태료(화재예방법 제52조 제1항 제2호). 이중취업·대여(1년/1천)와 섞지 마세요." },
+    { cat:"벌칙 쌍둥이 함정", q:"소방시설공사업법에는 5년 이하의 징역형 조항이 없다.", a:"O",
+      ex:"공사업법의 최고는 3년/3천(무등록 영업, 부정 청탁·재물 수수)이며 5년/5천 조항이 없습니다." },
+    { cat:"벌칙 쌍둥이 함정", q:"방염성능기준에 못 미치는 물품을 설치한 자는 300만 원 이하의 과태료에 처한다.", a:"O",
+      ex:"방염기준 미달 물품 설치 = 300만 원 이하 과태료(소방시설법 제61조 제1항 제4호). 합격표시 위조·거짓 시료 제출은 300만 원 이하 벌금, 공사업법상 방염기준 미만 방염처리는 200만 원 과태료." },
+    { cat:"벌칙 쌍둥이 함정", q:"소방시설 자체점검 결과 중대위반사항을 조치·통보하지 않은 자는 300만 원 이하의 과태료에 처한다.", a:"X",
+      ex:"중대위반사항 미조치·미통보는 300만 원 이하 벌금(소방시설법 제59조). 과태료는 점검결과 미보고·거짓보고에 붙습니다." }
+  ];
+
+  var els = {
+    prog: document.getElementById('q-prog'),
+    score: document.getElementById('q-score'),
+    bar: document.getElementById('q-bar'),
+    cat: document.getElementById('q-cat'),
+    text: document.getElementById('q-text'),
+    btnO: document.getElementById('btn-o'),
+    btnX: document.getElementById('btn-x'),
+    fb: document.getElementById('q-feedback'),
+    res: document.getElementById('q-res'),
+    ans: document.getElementById('q-ans'),
+    ex: document.getElementById('q-ex'),
+    next: document.getElementById('q-next'),
+    wrap: document.getElementById('quiz-wrap'),
+    result: document.getElementById('quiz-result'),
+    resScore: document.getElementById('res-score'),
+    resPct: document.getElementById('res-pct'),
+    resMsg: document.getElementById('res-msg'),
+    restart: document.getElementById('q-restart')
+  };
+
+  var order = [];
+  var idx = 0;
+  var correctCount = 0;
+  var wrongCount = 0;
+  var answered = false;
+
+  function shuffleNumbers(n){
+    var arr = [];
+    for(var i = 0; i < n; i++) arr.push(i);
+    for(var j = n - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp;
+    }
+    return arr;
+  }
+
+  function renderQuestion(){
+    var item = QUIZ[order[idx]];
+    answered = false;
+    els.prog.textContent = '문제 ' + (idx + 1) + ' / ' + QUIZ.length;
+    els.score.textContent = '맞춤 ' + correctCount + ' · 틀림 ' + wrongCount;
+    els.bar.style.width = (idx / QUIZ.length * 100) + '%';
+    els.cat.textContent = item.cat;
+    els.text.textContent = item.q;
+
+    [els.btnO, els.btnX].forEach(function(b){
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong', 'dim');
+    });
+    els.fb.className = 'feedback';
+    els.fb.classList.remove('show', 'good', 'bad');
+    els.next.classList.remove('show');
+    els.next.textContent = (idx === QUIZ.length - 1) ? '결과 보기 →' : '다음 문제 →';
+  }
+
+  function answer(choice){
+    if(answered) return;
+    answered = true;
+    var item = QUIZ[order[idx]];
+    var isRight = (choice === item.a);
+
+    if(isRight) correctCount++; else wrongCount++;
+
+    els.btnO.disabled = true;
+    els.btnX.disabled = true;
+
+    var chosenBtn = (choice === 'O') ? els.btnO : els.btnX;
+    var otherBtn = (choice === 'O') ? els.btnX : els.btnO;
+    var rightBtn = (item.a === 'O') ? els.btnO : els.btnX;
+
+    if(isRight){
+      chosenBtn.classList.add('correct');
+      otherBtn.classList.add('dim');
+    } else {
+      chosenBtn.classList.add('wrong');
+      rightBtn.classList.add('correct');
+    }
+
+    els.score.textContent = '맞춤 ' + correctCount + ' · 틀림 ' + wrongCount;
+
+    els.fb.className = 'feedback show ' + (isRight ? 'good' : 'bad');
+    els.res.textContent = isRight ? '⭕ 정답입니다!' : '❌ 아쉽지만 오답입니다';
+    els.ans.textContent = '정답: ' + item.a + ' — 내 선택: ' + choice;
+    els.ex.textContent = item.ex;
+
+    els.bar.style.width = ((idx + 1) / QUIZ.length * 100) + '%';
+    els.next.classList.add('show');
+  }
+
+  function next(){
+    if(!answered) return;
+    if(idx < QUIZ.length - 1){
+      idx++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult(){
+    var total = QUIZ.length;
+    var pct = Math.round(correctCount / total * 100);
+    els.wrap.style.display = 'none';
+    els.result.classList.add('show');
+    els.resScore.textContent = correctCount + ' / ' + total;
+    els.resPct.textContent = '정답률 ' + pct + '%';
+    var msg;
+    if(pct >= 90) msg = '🔥 거의 완벽! 시험장에서도 이 감각 그대로 가요!';
+    else if(pct >= 70) msg = '💪 좋아요! 틀린 문제 해설만 다시 읽으면 충분합니다.';
+    else msg = '📚 해설을 한 번 더 읽고 다시 도전해 보세요!';
+    els.resMsg.textContent = msg;
+  }
+
+  function startQuiz(){
+    order = shuffleNumbers(QUIZ.length);
+    idx = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    els.result.classList.remove('show');
+    els.wrap.style.display = 'block';
+    renderQuestion();
+  }
+
+  els.btnO.addEventListener('click', function(){ answer('O'); });
+  els.btnX.addEventListener('click', function(){ answer('X'); });
+  els.next.addEventListener('click', next);
+  els.restart.addEventListener('click', function(){ startQuiz(true); });
+
+  startQuiz(true);
+})();
+</script>
+</body>
+</html>
